@@ -107,12 +107,25 @@ a { color: inherit; text-decoration: none; }
 .gform input[aria-invalid="true"] { border-color: #C0272D; }
 .gform input[aria-invalid="true"]:focus-visible { box-shadow: 0 0 0 3px rgba(192, 39, 45, .16); }
 .gform .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gform .row2 > .field > label { min-height: 44px; }
 .gform .hint { font-size: 12.5px; color: var(--muted, #6B6B6B); margin-top: 6px; }
 .gform .err { font-size: 12.5px; color: #C0272D; margin-top: 6px; display: none; }
 .gform .err.on { display: block; }
 .gform .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted, #6B6B6B); line-height: 1.5; margin: 4px 0 20px; }
 .gform .consent input { width: auto; flex: 0 0 auto; margin-top: 2px; }
-.gform button[type="submit"] { width: 100%; justify-content: center; }
+.gsteps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 28px; padding: 0; list-style: none; }
+.gstep { display: grid; justify-items: center; gap: 7px; min-width: 0; color: var(--muted, #6B6B6B); font-size: 11px; line-height: 1.15; text-align: center; }
+.gstep-dot { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted, #6B6B6B); font-size: 12px; font-weight: 700; }
+.gstep.is-active { color: var(--primary); font-weight: 700; }
+.gstep.is-active .gstep-dot, .gstep.is-done .gstep-dot { border-color: var(--primary); background: var(--primary); color: #fff; }
+.gform-step[hidden] { display: none; }
+.gform-step h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.01em; }
+.gform-step > .hint-intro { margin: 0 0 22px; color: var(--muted, #6B6B6B); font-size: 13.5px; line-height: 1.5; }
+.gform-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.gform-actions .btn { border: 0; cursor: pointer; }
+.gform-actions .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.gform-actions .btn-ghost:hover { background: #F6F3F7; }
+.gform-actions button[type="submit"] { justify-content: center; }
 .gform button[disabled] { opacity: .6; cursor: not-allowed; transform: none !important; }
 .gform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .gform .cf { margin: 4px 0 18px; min-height: 65px; }
@@ -126,6 +139,12 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 900px) {
   .gestoras-grid { grid-template-columns: 1fr; gap: 36px; }
   .gform .row2 { grid-template-columns: 1fr; }
+  .gform .row2 > .field > label { min-height: 0; }
+}
+@media (max-width: 420px) {
+  .gform { padding: 22px 18px; }
+  .gstep { font-size: 10px; }
+  .gform-actions .btn { padding-left: 16px; padding-right: 16px; }
 }
 
 /* ===== Casca desta pagina (unico CSS novo; o resto foi MOVIDO da landing) ===== */
@@ -181,10 +200,20 @@ a { color: inherit; text-decoration: none; }
         <div class="gmsg" id="gmsg" role="alert" aria-live="polite"></div>
 
         <div id="gform-fields">
-          <div class="field">
-            <label for="g-empresa">Nome da sua operação <span aria-hidden="true">*</span></label>
+          <ol class="gsteps" aria-label="Etapas do cadastro">
+            <li class="gstep is-active" data-step-dot="1" aria-current="step"><span class="gstep-dot">1</span><span>Empresa</span></li>
+            <li class="gstep" data-step-dot="2"><span class="gstep-dot">2</span><span>Responsável</span></li>
+            <li class="gstep" data-step-dot="3"><span class="gstep-dot">3</span><span>Endereço</span></li>
+            <li class="gstep" data-step-dot="4"><span class="gstep-dot">4</span><span>Confirmação</span></li>
+          </ol>
+
+          <section class="gform-step" data-step="1" aria-label="Dados da gestora">
+            <h3>Dados da sua operação</h3>
+            <p class="hint-intro">Conte um pouco sobre a sua empresa para começarmos seu cadastro.</p>
+            <div class="field">
+            <label for="g-empresa">Nome da sua empresa <span aria-hidden="true">*</span></label>
             <input id="g-empresa" name="empresa" type="text" maxlength="240" autocomplete="organization" required aria-describedby="g-empresa-err" />
-            <p class="err" id="g-empresa-err">Diga o nome da sua operação para a gente saber com quem falar.</p>
+            <p class="err" id="g-empresa-err">Diga o nome da sua empresa para a gente saber com quem falar.</p>
           </div>
 
           <div class="field">
@@ -208,13 +237,114 @@ a { color: inherit; text-decoration: none; }
             </div>
             <div class="field">
               <label for="g-pessoas">Quantas pessoas na equipe <span class="opt">(opcional)</span></label>
-              <input id="g-pessoas" name="pessoas" type="text" inputmode="numeric" maxlength="6" />
+            <input id="g-pessoas" name="pessoas" type="text" inputmode="numeric" maxlength="6" />
             </div>
           </div>
 
           <div class="field">
-            <label for="g-cnpj">CNPJ <span class="opt">(opcional)</span></label>
-            <input id="g-cnpj" name="cnpj" type="text" inputmode="numeric" maxlength="24" />
+            <label for="g-cnpj">CNPJ <span aria-hidden="true">*</span></label>
+            <input id="g-cnpj" name="cnpj" type="text" inputmode="numeric" maxlength="24" required aria-describedby="g-cnpj-err" />
+            <p class="err" id="g-cnpj-err">Informe um CNPJ com 14 dígitos.</p>
+          </div>
+            <div class="gform-actions">
+              <span></span>
+              <button class="btn btn-primary" type="button" data-next-step>Próximo <span class="arrow">→</span></button>
+            </div>
+          </section>
+
+          <section class="gform-step" data-step="2" aria-label="Dados da pessoa responsável" hidden>
+            <h3>Dados da pessoa responsável</h3>
+            <p class="hint-intro">Precisamos destes dados para concluir seu cadastro.</p>
+          <div class="field">
+            <label for="g-representante-nome">Nome completo <span aria-hidden="true">*</span></label>
+            <input id="g-representante-nome" name="representante_nome" type="text" maxlength="240" autocomplete="name" required aria-describedby="g-representante-nome-err" />
+            <p class="err" id="g-representante-nome-err">Informe o nome completo da pessoa responsável.</p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="g-representante-cpf">CPF <span aria-hidden="true">*</span></label>
+              <input id="g-representante-cpf" name="representante_cpf" type="text" inputmode="numeric" maxlength="18" autocomplete="off" required aria-describedby="g-representante-cpf-err" />
+              <p class="err" id="g-representante-cpf-err">Informe um CPF com 11 dígitos.</p>
+            </div>
+            <div class="field">
+              <label for="g-representante-cargo">Cargo ou função <span aria-hidden="true">*</span></label>
+              <input id="g-representante-cargo" name="representante_cargo" type="text" maxlength="120" required aria-describedby="g-representante-cargo-err" />
+            <p class="err" id="g-representante-cargo-err">Informe o cargo da representante.</p>
+            </div>
+          </div>
+            <div class="gform-actions">
+              <button class="btn btn-ghost" type="button" data-prev-step>Voltar</button>
+              <button class="btn btn-primary" type="button" data-next-step>Próximo <span class="arrow">→</span></button>
+            </div>
+          </section>
+
+          <section class="gform-step" data-step="3" aria-label="Endereço da empresa" hidden>
+            <h3>Endereço da empresa</h3>
+            <p class="hint-intro">Informe o endereço da sua operação.</p>
+          <div class="row2">
+            <div class="field">
+              <label for="g-cep">CEP <span aria-hidden="true">*</span></label>
+              <input id="g-cep" name="endereco_cep" type="text" inputmode="numeric" maxlength="10" autocomplete="postal-code" required aria-describedby="g-cep-err" />
+              <p class="err" id="g-cep-err">Informe um CEP com 8 dígitos.</p>
+            </div>
+            <div class="field">
+              <label for="g-uf">UF <span aria-hidden="true">*</span></label>
+              <input id="g-uf" name="endereco_uf" type="text" maxlength="2" autocapitalize="characters" autocomplete="address-level1" required aria-describedby="g-uf-err" />
+              <p class="err" id="g-uf-err">Informe a sigla do estado, como RS.</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="g-logradouro">Logradouro <span aria-hidden="true">*</span></label>
+            <input id="g-logradouro" name="endereco_logradouro" type="text" maxlength="240" autocomplete="address-line1" required aria-describedby="g-logradouro-err" />
+            <p class="err" id="g-logradouro-err">Informe rua, avenida ou equivalente.</p>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="g-numero">Número <span aria-hidden="true">*</span></label>
+              <input id="g-numero" name="endereco_numero" type="text" maxlength="40" autocomplete="address-line2" required aria-describedby="g-numero-err" />
+              <p class="err" id="g-numero-err">Informe o número do endereço.</p>
+            </div>
+            <div class="field">
+              <label for="g-complemento">Complemento <span class="opt">(opcional)</span></label>
+              <input id="g-complemento" name="endereco_complemento" type="text" maxlength="120" autocomplete="address-line2" />
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="g-bairro">Bairro <span aria-hidden="true">*</span></label>
+              <input id="g-bairro" name="endereco_bairro" type="text" maxlength="120" autocomplete="address-level3" required aria-describedby="g-bairro-err" />
+              <p class="err" id="g-bairro-err">Informe o bairro.</p>
+            </div>
+            <div class="field">
+              <label for="g-cidade">Cidade <span aria-hidden="true">*</span></label>
+              <input id="g-cidade" name="endereco_cidade" type="text" maxlength="120" autocomplete="address-level2" required aria-describedby="g-cidade-err" />
+            <p class="err" id="g-cidade-err">Informe a cidade.</p>
+            </div>
+          </div>
+            <div class="gform-actions">
+              <button class="btn btn-ghost" type="button" data-prev-step>Voltar</button>
+              <button class="btn btn-primary" type="button" data-next-step>Próximo <span class="arrow">→</span></button>
+            </div>
+          </section>
+
+          <section class="gform-step" data-step="4" aria-label="Confirmação" hidden>
+            <h3>Confirme seus dados</h3>
+            <p class="hint-intro">Última etapa para enviar seu pedido de acesso.</p>
+          <div class="field">
+            <label for="g-lgpd-nome">Nome do contato responsável <span aria-hidden="true">*</span></label>
+            <input id="g-lgpd-nome" name="lgpd_responsavel_nome" type="text" maxlength="240" required aria-describedby="g-lgpd-nome-err" />
+            <p class="hint">Se for você, repita o seu nome.</p>
+            <p class="err" id="g-lgpd-nome-err">Informe o nome do contato responsável.</p>
+          </div>
+
+          <div class="field">
+            <label for="g-lgpd-email">E-mail do contato responsável <span aria-hidden="true">*</span></label>
+            <input id="g-lgpd-email" name="lgpd_responsavel_email" type="email" maxlength="320" required aria-describedby="g-lgpd-email-err" />
+            <p class="err" id="g-lgpd-email-err">Informe um e-mail válido para o contato responsável.</p>
           </div>
 
           <div class="hp" aria-hidden="true">
@@ -230,7 +360,11 @@ a { color: inherit; text-decoration: none; }
 
           <div class="cf" id="g-cf"></div>
 
-          <button class="btn btn-primary btn-lg" type="submit" id="g-submit">Quero abrir meu acesso <span class="arrow">→</span></button>
+            <div class="gform-actions">
+              <button class="btn btn-ghost" type="button" data-prev-step>Voltar</button>
+              <button class="btn btn-primary btn-lg" type="submit" id="g-submit">Quero abrir meu acesso <span class="arrow">→</span></button>
+            </div>
+          </section>
         </div>
       </form>
     </div>
@@ -261,9 +395,12 @@ a { color: inherit; text-decoration: none; }
   var msg      = document.getElementById('gmsg');
   var fields   = document.getElementById('gform-fields');
   var cfBox    = document.getElementById('g-cf');
+  var etapas   = Array.prototype.slice.call(form.querySelectorAll('[data-step]'));
+  var pontos   = Array.prototype.slice.call(form.querySelectorAll('[data-step-dot]'));
   var renderedAt = Date.now();
   var cfWidgetId = null;
   var enviando = false;
+  var etapaAtual = 1;
 
   /* O widget do Turnstile so renderiza quando o script externo chega. Se ele
      nao chegar (bloqueador, rede), o envio falha no siteverify — entao dizemos
@@ -302,25 +439,62 @@ a { color: inherit; text-decoration: none; }
     return isFinite(n) ? n : null;
   }
 
-  /* Validacao do FRONT — atrito, nao guarda. O banco so exige nome e telefone;
-     tudo que checamos aqui a mais e para a pessoa nao mandar algo que o
-     servidor vai recusar. O servidor recusa de novo, e e ele que vale. */
-  function validar() {
+  function mostrarEtapa(numero, moverFoco) {
+    etapaAtual = numero;
+    etapas.forEach(function (etapa) {
+      var ativa = Number(etapa.getAttribute('data-step')) === numero;
+      etapa.hidden = !ativa;
+      etapa.setAttribute('aria-hidden', ativa ? 'false' : 'true');
+    });
+    pontos.forEach(function (ponto) {
+      var numeroPonto = Number(ponto.getAttribute('data-step-dot'));
+      ponto.className = numeroPonto === numero ? 'gstep is-active' : (numeroPonto < numero ? 'gstep is-done' : 'gstep');
+      if (numeroPonto === numero) ponto.setAttribute('aria-current', 'step');
+      else ponto.removeAttribute('aria-current');
+    });
+    limparMsg();
+    if (moverFoco) {
+      var titulo = form.querySelector('[data-step="' + numero + '"] h3');
+      if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus(); }
+    }
+  }
+
+  /* Validação do FRONT — atrito, não guarda. O banco/RPC revalida tudo e é
+     a fonte de verdade antes de criar uma solicitação contratual. */
+  function validar(etapa) {
+    var validos = etapa ? { 1: ['g-empresa', 'g-telefone', 'g-email', 'g-cnpj'], 2: ['g-representante-nome', 'g-representante-cpf', 'g-representante-cargo'], 3: ['g-cep', 'g-uf', 'g-logradouro', 'g-numero', 'g-bairro', 'g-cidade'], 4: ['g-lgpd-nome', 'g-lgpd-email', 'g-consent'] }[etapa] : null;
     var ok = true;
     var empresa = document.getElementById('g-empresa').value.trim();
     var telefone = soDigitos(document.getElementById('g-telefone').value);
     var email = document.getElementById('g-email').value.trim();
+    var cnpj = soDigitos(document.getElementById('g-cnpj').value);
+    var representanteNome = document.getElementById('g-representante-nome').value.trim();
+    var representanteCpf = soDigitos(document.getElementById('g-representante-cpf').value);
+    var representanteCargo = document.getElementById('g-representante-cargo').value.trim();
+    var cep = soDigitos(document.getElementById('g-cep').value);
+    var uf = document.getElementById('g-uf').value.trim().toUpperCase();
+    var logradouro = document.getElementById('g-logradouro').value.trim();
+    var numero = document.getElementById('g-numero').value.trim();
+    var bairro = document.getElementById('g-bairro').value.trim();
+    var cidade = document.getElementById('g-cidade').value.trim();
+    var lgpdNome = document.getElementById('g-lgpd-nome').value.trim();
+    var lgpdEmail = document.getElementById('g-lgpd-email').value.trim();
     var consent = document.getElementById('g-consent').checked;
 
-    erroCampo('g-empresa', false); erroCampo('g-telefone', false);
-    erroCampo('g-email', false); erroCampo('g-consent', false);
-
-    if (!empresa) { erroCampo('g-empresa', true); ok = false; }
-    if (telefone.length < 10) { erroCampo('g-telefone', true); ok = false; }
-    /* Mesma forma que o servidor exige. Ele revalida e e ele que vale — isto
-       aqui so evita mandar algo que ja se sabe que vai voltar recusado. */
-    if (!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(email)) { erroCampo('g-email', true); ok = false; }
-    if (!consent) { erroCampo('g-consent', true); ok = false; }
+    var regras = [
+      ['g-empresa', !empresa], ['g-telefone', telefone.length < 10],
+      ['g-email', !/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(email)], ['g-cnpj', cnpj.length !== 14],
+      ['g-representante-nome', representanteNome.length < 3], ['g-representante-cpf', representanteCpf.length !== 11],
+      ['g-representante-cargo', !representanteCargo], ['g-cep', cep.length !== 8],
+      ['g-uf', !/^[A-Z]{2}$/.test(uf)], ['g-logradouro', !logradouro], ['g-numero', !numero],
+      ['g-bairro', !bairro], ['g-cidade', !cidade], ['g-lgpd-nome', lgpdNome.length < 3],
+      ['g-lgpd-email', !/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(lgpdEmail)], ['g-consent', !consent]
+    ];
+    regras.forEach(function (regra) {
+      if (validos && validos.indexOf(regra[0]) === -1) return;
+      erroCampo(regra[0], regra[1]);
+      if (regra[1]) ok = false;
+    });
 
     if (!ok) {
       var primeiro = form.querySelector('[aria-invalid="true"]');
@@ -328,6 +502,21 @@ a { color: inherit; text-decoration: none; }
     }
     return ok;
   }
+
+  form.querySelectorAll('[data-next-step]').forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      if (validar(etapaAtual)) mostrarEtapa(etapaAtual + 1, true);
+    });
+  });
+  form.querySelectorAll('[data-prev-step]').forEach(function (botao) {
+    botao.addEventListener('click', function () { mostrarEtapa(etapaAtual - 1, true); });
+  });
+  form.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && etapaAtual < 4 && e.target.tagName === 'INPUT') {
+      e.preventDefault();
+      if (validar(etapaAtual)) mostrarEtapa(etapaAtual + 1, true);
+    }
+  });
 
   /* Uma frase por causa. "Erro ao enviar" manda a pessoa embora e nao deixa
      como diagnosticar — cada ramo abaixo diz o que fazer a seguir. */
@@ -357,7 +546,13 @@ a { color: inherit; text-decoration: none; }
                                           dois cliques criariam duas linhas da
                                           mesma pessoa na caixa de entrada. */
     limparMsg();
-    if (!validar()) return;
+    if (!validar()) {
+      var primeiroInvalido = form.querySelector('[aria-invalid="true"]');
+      var etapaInvalida = primeiroInvalido && primeiroInvalido.closest('[data-step]');
+      if (etapaInvalida) mostrarEtapa(Number(etapaInvalida.getAttribute('data-step')), false);
+      if (primeiroInvalido) primeiroInvalido.focus();
+      return;
+    }
 
     var token = window.turnstile && cfWidgetId !== null
       ? window.turnstile.getResponse(cfWidgetId)
@@ -377,7 +572,19 @@ a { color: inherit; text-decoration: none; }
       p_nome_empresa: document.getElementById('g-empresa').value.trim(),
       p_telefone: document.getElementById('g-telefone').value.trim(),
       p_email: document.getElementById('g-email').value.trim(),
-      p_cnpj: document.getElementById('g-cnpj').value.trim() || null,
+      p_cnpj: document.getElementById('g-cnpj').value.trim(),
+      p_endereco_cep: document.getElementById('g-cep').value.trim(),
+      p_endereco_logradouro: document.getElementById('g-logradouro').value.trim(),
+      p_endereco_numero: document.getElementById('g-numero').value.trim(),
+      p_endereco_complemento: document.getElementById('g-complemento').value.trim() || null,
+      p_endereco_bairro: document.getElementById('g-bairro').value.trim(),
+      p_endereco_cidade: document.getElementById('g-cidade').value.trim(),
+      p_endereco_uf: document.getElementById('g-uf').value.trim().toUpperCase(),
+      p_representante_nome: document.getElementById('g-representante-nome').value.trim(),
+      p_representante_cpf: document.getElementById('g-representante-cpf').value.trim(),
+      p_representante_cargo: document.getElementById('g-representante-cargo').value.trim(),
+      p_lgpd_responsavel_nome: document.getElementById('g-lgpd-nome').value.trim(),
+      p_lgpd_responsavel_email: document.getElementById('g-lgpd-email').value.trim(),
       p_num_clientes: inteiroOuNulo(document.getElementById('g-clientes').value),
       p_num_pessoas: inteiroOuNulo(document.getElementById('g-pessoas').value),
       p_origem: 'landing-b2c',
