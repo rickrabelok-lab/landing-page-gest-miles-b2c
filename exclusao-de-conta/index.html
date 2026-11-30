@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Exclusão de conta — Gest Miles</title>
+<meta name="description" content="Como solicitar a exclusão da conta do app Gest Miles, da START TECH PLATAFORMAS DIGITAIS LTDA, e quais dados são apagados ou mantidos." />
+<link rel="canonical" href="https://www.gestmiles.com.br/exclusao-de-conta" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bg: #F7F7F8;
+  --surface: #FFFFFF;
+  --ink: #1F1F1F;
+  --ink-2: #6B6B6B;
+  --line: #ECECEC;
+  --primary: #8A05BE;
+  --primary-dark: #6A00A3;
+  --primary-50: #FBF4FF;
+  --grad: linear-gradient(135deg, #8A05BE 0%, #9E2FD4 50%, #B56CFF 100%);
+  --shadow-sm: 0 1px 2px rgba(15, 5, 25, 0.04), 0 2px 6px rgba(15, 5, 25, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 5, 25, 0.06), 0 8px 28px rgba(15, 5, 25, 0.06);
+  --r-md: 14px;
+  --r-lg: 18px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: "Space Grotesk", sans-serif; font-weight: 600; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+p { margin: 0; }
+a { color: var(--primary); }
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(247, 247, 248, 0.92);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner, .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 18px; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px;
+  background: var(--grad);
+  display: grid; place-items: center;
+  box-shadow: 0 6px 14px rgba(138, 5, 190, 0.35);
+}
+.nav a.back { color: var(--primary); font-size: 14px; font-weight: 600; text-decoration: none; }
+.nav a.back:hover { text-decoration: underline; }
+main { padding: 40px 0 72px; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px; font-size: 13px; color: var(--ink-2); box-shadow: var(--shadow-sm);
+}
+h1 { font-size: clamp(32px, 5vw, 44px); letter-spacing: -0.03em; margin: 18px 0 12px; }
+.lede { color: var(--ink-2); font-size: 17px; }
+.updated { margin-top: 10px; color: var(--ink-2); font-size: 13px; }
+h2 { font-size: 22px; margin: 36px 0 14px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: 8px 22px 8px 18px;
+}
+ol.steps { list-style: none; margin: 0; padding: 0; }
+ol.steps li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+ol.steps li:first-child { border-top: 0; }
+.num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--grad); color: #fff;
+  display: grid; place-items: center;
+  font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: 15px;
+}
+ol.steps strong { font-weight: 600; }
+.note {
+  margin-top: 14px;
+  background: var(--primary-50);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  color: var(--ink);
+  font-size: 15px;
+}
+.split { display: grid; gap: 14px; }
+@media (min-width: 720px) { .split { grid-template-columns: 1fr 1fr; } }
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.panel h3 { font-size: 16px; margin-bottom: 10px; }
+.panel ul { margin: 0; padding-left: 18px; color: var(--ink); }
+.panel li { margin: 6px 0; }
+.panel li::marker { color: var(--primary); }
+.panel p { color: var(--ink-2); font-size: 14px; margin-top: 12px; }
+footer.page {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+footer.page p + p { margin-top: 8px; }
+footer.page a { font-weight: 600; text-decoration: none; }
+footer.page a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 17 L9 11 L13 14 L21 6" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="6" r="1.6" fill="white"/></svg>
+      </span>
+      Gest Miles
+    </a>
+    <a class="back" href="../index.html">Voltar ao site</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="kicker">App Gest Miles</span>
+    <h1>Exclusão de conta</h1>
+    <p class="lede">Esta página é do app <strong>Gest Miles</strong>, da desenvolvedora <strong>START TECH PLATAFORMAS DIGITAIS LTDA</strong> (CNPJ 66.686.910/0001-88). Aqui está como pedir a exclusão da conta e dos dados ligados a ela.</p>
+    <p class="updated">Atualizado em 30 de novembro de 2026.</p>
+
+    <h2>Como pedir a exclusão</h2>
+    <div class="card">
+      <ol class="steps">
+        <li><span class="num">1</span><span>Abra o app <strong>Gest Miles</strong> e entre na sua conta. No navegador, o mesmo caminho está em <a href="https://app.gestmiles.com.br">app.gestmiles.com.br</a>.</span></li>
+        <li><span class="num">2</span><span>Toque em <strong>Conta</strong>.</span></li>
+        <li><span class="num">3</span><span>Abra <strong>Dados pessoais e viajantes</strong>.</span></li>
+        <li><span class="num">4</span><span>No fim da página, toque em <strong>Excluir minha conta</strong>.</span></li>
+        <li><span class="num">5</span><span>Digite <strong>EXCLUIR</strong> e confirme. A conta fica agendada para exclusão em <strong>7 dias</strong>.</span></li>
+        <li><span class="num">6</span><span>Se mudar de ideia, entre de novo e toque em <strong>Cancelar exclusão</strong> antes dessa data. Até lá, a conta e os dados continuam como estão.</span></li>
+      </ol>
+    </div>
+    <p class="note">Conta criada pela agência, em que o app pede para falar com o gestor: envie um e-mail para <a href="mailto:privacidade@gestmiles.com.br?subject=Exclus%C3%A3o%20de%20conta%20do%20app%20Gest%20Miles">privacidade@gestmiles.com.br</a> com o assunto “Exclusão de conta do app Gest Miles” e o e-mail da conta. O pedido vale do mesmo jeito. A exclusão também fica sujeita à carência de 7 dias.</p>
+
+    <h2>O que é apagado e o que fica</h2>
+    <div class="split">
+      <section class="panel">
+        <h3>Apagado depois dos 7 dias</h3>
+        <ul>
+          <li>Conta de acesso: e-mail, senha e login com Google</li>
+          <li>Nome, CPF, telefone, documentos e dados de viajantes</li>
+          <li>Programas, saldos, vencimentos, movimentos e emissões</li>
+          <li>Alertas, notificações, cotações e mensagens de contato</li>
+          <li>Senhas de programas de fidelidade gravadas de forma cifrada</li>
+          <li>Código de indicação e indicações feitas por você</li>
+        </ul>
+      </section>
+      <section class="panel">
+        <h3>Mantido, sem o seu nome</h3>
+        <ul>
+          <li>Registros de assinatura, contrato, tarefas de atendimento e reuniões de entrada, com o vínculo da conta removido</li>
+          <li>Registros de auditoria, também sem o identificador da conta</li>
+          <li>Compras feitas na Google Play, que permanecem na conta Google, conforme as regras da Google</li>
+        </ul>
+        <p>Não há um prazo extra de guarda dos dados pessoais apagados. Eles saem ao fim da carência de 7 dias. O que permanece são os registros operacionais acima, já sem identificação da conta, pelo tempo de obrigação legal ou de defesa de direito.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="page">
+  <div class="wrap">
+    <p>START TECH PLATAFORMAS DIGITAIS LTDA · CNPJ 66.686.910/0001-88<br />
+    Rod. Nelson Gonçalves, 498, Quadra F Lote 2, Capão Ilhas Resort, Capão da Canoa/RS, CEP 94.690-370</p>
+    <p><a href="https://app.gestmiles.com.br/privacidade">Política de privacidade</a> · <a href="https://app.gestmiles.com.br/termos">Termos de uso</a></p>
+  </div>
+</footer>
+</body>
+</html>
